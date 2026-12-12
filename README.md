@@ -40,6 +40,8 @@ Because this project is entirely vanilla and self-contained, there is absolutely
    * Click the "Download raw file" button.
    * Double-click the downloaded file to open it in any web browser. It works 100% offline!
 
+**Spider Solitaire** (1, 2 or 4 suits) lives in `spider.html` and plays the same way. Run tests with `python3 -m pytest tests` (requires Node.js).
+
 ---
 
 ## 🎮 Controls
