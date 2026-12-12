@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. The linking consequence is superseded by 0002.
 
 ## Context
 

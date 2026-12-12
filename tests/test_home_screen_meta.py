@@ -5,7 +5,7 @@ import unittest
 
 class HomeScreenMetadataTest(unittest.TestCase):
     def test_ios_home_screen_web_app_metadata_is_present(self):
-        html = (Path(__file__).parents[1] / "index.html").read_text()
+        html = (Path(__file__).parents[1] / "klondike.html").read_text()
 
         self.assertIn(
             '<meta name="apple-mobile-web-app-capable" content="yes">',
@@ -24,7 +24,7 @@ class HomeScreenMetadataTest(unittest.TestCase):
             (Path(__file__).parents[1] / "manifest.webmanifest").read_text()
         )
         self.assertEqual(manifest["display"], "standalone")
-        self.assertEqual(manifest["start_url"], "./index.html")
+        self.assertEqual(manifest["start_url"], "./klondike.html")
 
 
 if __name__ == "__main__":

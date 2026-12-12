@@ -6,7 +6,7 @@ import unittest
 
 class LandscapeLayoutTest(unittest.TestCase):
     def run_layout(self, viewport_width, viewport_height, board_top, bottom_inset):
-        html = (Path(__file__).parents[1] / "index.html").read_text()
+        html = (Path(__file__).parents[1] / "klondike.html").read_text()
         script = html.split("<script>", 1)[1].split("// Boot", 1)[0]
         node_script = f"""
 const vm = require('vm');
