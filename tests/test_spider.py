@@ -368,6 +368,11 @@ class PageMetadataTest(unittest.TestCase):
         self.assertIn('<meta name="apple-mobile-web-app-title" content="Spider">', html)
         self.assertIn('<link rel="canonical" href="https://zerray.me/spider.html">', html)
 
+    def test_spider_page_uses_the_shared_home_screen_icon(self):
+        html = SPIDER_HTML.read_text()
+        self.assertIn('<link rel="apple-touch-icon" href="klondike-icon.png">', html)
+        self.assertTrue((SPIDER_HTML.parent / "klondike-icon.png").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
