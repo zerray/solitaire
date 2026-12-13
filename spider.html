@@ -291,7 +291,7 @@
     <div class="header">
         <h1>SPIDER<small id="suit-label">♠</small></h1>
         <div class="stats">
-            <button class="refresh-btn" onclick="initGame()" title="New Game">✚</button>
+            <button class="refresh-btn" onclick="requestNewGame()" title="New Game">✚</button>
             <span>TIME: <b id="timer">00:00</b></span>
             <span>BEST: <b id="best-time">--:--</b></span>
             <button class="undo-btn" onclick="undo()" title="Undo">↻</button>
@@ -630,6 +630,16 @@
                 </div>
             `;
             return el;
+        }
+
+        function confirmAbandonGame(message) {
+            if (!isGameStarted || isGameWon) return true;
+            return confirm(message);
+        }
+
+        // The New Game button is easy to hit by accident on phones, so ask before discarding progress.
+        function requestNewGame() {
+            if (confirmAbandonGame('Start a new game? Current progress will be lost.')) initGame();
         }
 
         function initGame() {
@@ -1022,7 +1032,7 @@
                 b.classList.toggle('active', count === suitCount);
                 b.onclick = () => {
                     if (count === suitCount) return;
-                    if (isGameStarted && !isGameWon && !confirm(`Start a new ${count}-suit game?`)) return;
+                    if (!confirmAbandonGame(`Start a new ${count}-suit game?`)) return;
                     suitCount = count;
                     localStorage.setItem('spider_suits', count);
                     Array.from(row.children).forEach(el => el.classList.toggle('active', el === b));

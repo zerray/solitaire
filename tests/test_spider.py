@@ -361,6 +361,36 @@ class LayoutTest(unittest.TestCase):
         self.assertAlmostEqual(lay["tableauMaxHeight"], available)
 
 
+class NewGameConfirmationTest(unittest.TestCase):
+    def request_new_game(self, started, won, answer):
+        return run_spider(f"""
+            const prompts = [];
+            let newGames = 0;
+            confirm = (message) => {{ prompts.push(message); return {json.dumps(answer)}; }};
+            initGame = () => {{ newGames++; }};
+            isGameStarted = {json.dumps(started)};
+            isGameWon = {json.dumps(won)};
+            requestNewGame();
+            return {{ prompts: prompts.length, newGames }};
+        """)
+
+    def test_starts_immediately_before_the_first_move(self):
+        self.assertEqual(self.request_new_game(False, False, False), {"prompts": 0, "newGames": 1})
+
+    def test_starts_immediately_after_a_win(self):
+        self.assertEqual(self.request_new_game(True, True, False), {"prompts": 0, "newGames": 1})
+
+    def test_asks_during_a_game_and_keeps_it_when_cancelled(self):
+        self.assertEqual(self.request_new_game(True, False, False), {"prompts": 1, "newGames": 0})
+
+    def test_asks_during_a_game_and_restarts_when_confirmed(self):
+        self.assertEqual(self.request_new_game(True, False, True), {"prompts": 1, "newGames": 1})
+
+    def test_new_game_button_goes_through_the_confirmation(self):
+        html = SPIDER_HTML.read_text()
+        self.assertIn('<button class="refresh-btn" onclick="requestNewGame()" title="New Game">', html)
+
+
 class PageMetadataTest(unittest.TestCase):
     def test_spider_page_supports_home_screen_mode(self):
         html = SPIDER_HTML.read_text()
