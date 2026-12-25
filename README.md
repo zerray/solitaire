@@ -36,11 +36,11 @@ Because this project is entirely vanilla and self-contained, there is absolutely
 
 2. **Download & Play Offline:**
    Want to keep a copy on your computer forever? 
-   * Click on the `klondike.html` (or `spider.html`) file in this repository.
+   * Click on the `klondike.html` (or `spider.html`, `freecell.html`) file in this repository.
    * Click the "Download raw file" button.
    * Double-click the downloaded file to open it in any web browser. It works 100% offline!
 
-**Spider Solitaire** (1, 2 or 4 suits) lives in `spider.html` and plays the same way. Run tests with `python3 -m pytest tests` (requires Node.js).
+**Spider Solitaire** (1, 2 or 4 suits) lives in `spider.html` and **FreeCell** in `freecell.html`; both play the same way. Run tests with `python3 -m pytest tests` (requires Node.js).
 
 ---
 

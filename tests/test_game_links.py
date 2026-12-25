@@ -11,13 +11,15 @@ class GameLinksTest(unittest.TestCase):
         self.assertFalse((ROOT / "index.html").exists())
 
     def test_games_link_to_each_other(self):
-        klondike = (ROOT / "klondike.html").read_text()
-        spider = (ROOT / "spider.html").read_text()
-        self.assertIn('<a href="spider.html">', klondike)
-        self.assertIn('<a href="klondike.html">', spider)
+        games = ["klondike.html", "spider.html", "freecell.html"]
+        for page in games:
+            html = (ROOT / page).read_text()
+            for other in games:
+                with self.subTest(page=page, link=other):
+                    self.assertEqual(f'<a href="{other}">' in html, other != page)
 
     def test_nothing_still_points_at_index_html(self):
-        for name in ["klondike.html", "spider.html", "manifest.webmanifest", "README.md"]:
+        for name in ["klondike.html", "spider.html", "freecell.html", "manifest.webmanifest", "README.md"]:
             with self.subTest(file=name):
                 self.assertNotIn("index.html", (ROOT / name).read_text())
 
