@@ -122,12 +122,13 @@
             border-radius: 8px; cursor: pointer;
             transition: left 0.25s ease-out, top 0.25s ease-out, box-shadow 0.2s;
             touch-action: none;
+            z-index: var(--z);
         }
-        .card.moving { z-index: 2000 !important; }
+        /* Cards in flight rise above the rest but keep their order within the run. */
+        .card.moving, .card.dragging { z-index: calc(2000 + var(--z)); }
         .card.dragging {
             transition: none;
             box-shadow: 3px 6px 15px rgba(0,0,0,0.6);
-            z-index: 2000 !important;
         }
         .card-inner {
             position: relative; width: 100%; height: 100%;
@@ -531,7 +532,7 @@
         function updateCard(card, x, y, z, faceUp) {
             if (draggedCards.includes(card)) return; 
             card.isFaceUp = faceUp;
-            card.el.style.zIndex = z;
+            card.el.style.setProperty('--z', z);
             card.el.style.left = `${x}px`;
             card.el.style.top = `${y}px`;
             if (faceUp) card.el.classList.add('face-up');
